@@ -5,13 +5,13 @@
     android:orientation="vertical"
     android:padding="16dp">
 
-    <EditText
+    <com.campusride.app.PlacesAutoCompleteEditText
         android:id="@+id/etSearchOrigin"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="From" />
 
-    <EditText
+    <com.campusride.app.PlacesAutoCompleteEditText
         android:id="@+id/etSearchDestination"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
