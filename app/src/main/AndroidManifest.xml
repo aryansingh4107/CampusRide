@@ -12,6 +12,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.CampusRide">
 
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="YOUR_API_KEY_HERE" />
+
         <!-- Main (Launcher) -->
         <activity
             android:name=".MainActivity"
@@ -31,6 +35,8 @@
         <activity android:name=".SearchRideActivity" />
 
         <activity android:name=".MyRidesActivity" />
+
+        <activity android:name=".RideMapActivity" />
 
     </application>
 
