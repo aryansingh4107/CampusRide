@@ -1,5 +1,6 @@
 package com.campusride.app;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,7 +13,7 @@ import java.util.List;
 
 public class RideAdapter extends RecyclerView.Adapter<RideAdapter.RideViewHolder> {
 
-    private List<Ride> rideList;
+    private final List<Ride> rideList;
 
     public RideAdapter(List<Ride> rideList) {
         this.rideList = rideList;
@@ -30,9 +31,15 @@ public class RideAdapter extends RecyclerView.Adapter<RideAdapter.RideViewHolder
         Ride ride = rideList.get(position);
 
         holder.tvDriverName.setText("Driver: " + ride.getDriverName());
-        holder.tvRoute.setText(ride.getOrigin() + " → " + ride.getDestination());
+        holder.tvRoute.setText(ride.getOrigin() + " -> " + ride.getDestination());
         holder.tvDateTime.setText(ride.getDate() + " | " + ride.getTime());
-        holder.tvSeatsPrice.setText("Seats: " + ride.getAvailableSeats() + " | ₹" + ride.getPricePerSeat());
+        holder.tvSeatsPrice.setText("Seats: " + ride.getAvailableSeats() + " | Rs. " + ride.getPricePerSeat());
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(v.getContext(), RideMapActivity.class);
+            intent.putExtra(RideMapActivity.EXTRA_ORIGIN, ride.getOrigin());
+            intent.putExtra(RideMapActivity.EXTRA_DESTINATION, ride.getDestination());
+            v.getContext().startActivity(intent);
+        });
     }
 
     @Override
@@ -41,7 +48,10 @@ public class RideAdapter extends RecyclerView.Adapter<RideAdapter.RideViewHolder
     }
 
     public static class RideViewHolder extends RecyclerView.ViewHolder {
-        TextView tvDriverName, tvRoute, tvDateTime, tvSeatsPrice;
+        TextView tvDriverName;
+        TextView tvRoute;
+        TextView tvDateTime;
+        TextView tvSeatsPrice;
 
         public RideViewHolder(@NonNull View itemView) {
             super(itemView);
